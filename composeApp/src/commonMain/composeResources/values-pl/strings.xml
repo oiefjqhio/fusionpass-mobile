@@ -1283,7 +1283,7 @@
     <string name="streams_size">ROZMIAR %1$s</string>
     <string name="streams_torrent_not_supported">Ten typ strumienia nie jest obsługiwany</string>
     <string name="debrid_missing_api_key">Dodaj klucz API Debrid w Ustawieniach.</string>
-    <string name="debrid_not_cached">Nie zapisano w pamięci podręcznej Torbox.</string>
+    <string name="debrid_not_cached">This source is not ready yet. Try another one.</string>
     <string name="debrid_stream_stale">Ten wynik Debrid wygasł. Odświeżanie strumieni.</string>
     <string name="debrid_resolve_failed">Nie udało się rozwiązać tego strumienia Debrid.</string>
     <string name="external_player_failed">Nie udało się otworzyć zewnętrznego odtwarzacza</string>
@@ -2291,7 +2291,7 @@
     <string name="player_loading_building">Budowanie odtwarzacza…</string>
     <string name="player_loading_starting">Uruchamianie strumienia…</string>
     <string name="player_loading_buffering">Buforowanie…</string>
-    <string name="debrid_resolving_stream">Rozwiązywanie strumienia debrid</string>
+    <string name="debrid_resolving_stream">Preparing stream</string>
     <string name="tracking_lists_update_failed">Nie udało się zaktualizować list śledzenia</string>
     <string name="tracking_list_status_rewritten">%1$s umieścił ten tytuł w %2$s zamiast %3$s</string>
     <string name="tracking_remove_confirmation_title">Usunąć z %1$s?</string>

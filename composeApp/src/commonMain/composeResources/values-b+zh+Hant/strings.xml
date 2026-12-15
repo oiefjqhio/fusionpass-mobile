@@ -1768,7 +1768,7 @@
     <string name="player_loading_building">正在建立播放器…</string>
     <string name="player_loading_starting">正在開始串流…</string>
     <string name="player_loading_buffering">緩衝中…</string>
-    <string name="debrid_resolving_stream">正在解析 Debrid 串流</string>
+    <string name="debrid_resolving_stream">Preparing stream</string>
     <string name="youtube_resolving_stream">正在載入 YouTube 影片</string>
     <string name="youtube_resolution_failed">無法載入此 YouTube 影片。</string>
     <string name="streams_loading_subtitles">正在從附加元件載入字幕…</string>
@@ -1783,7 +1783,7 @@
     <string name="streams_size">大小 %1$s</string>
     <string name="streams_torrent_not_supported">不支援此串流類型</string>
     <string name="debrid_missing_api_key">請在設定中連接帳戶。</string>
-    <string name="debrid_not_cached">未快取於 Torbox。</string>
+    <string name="debrid_not_cached">This source is not ready yet. Try another one.</string>
     <string name="debrid_stream_stale">此連結已過期。正在重新整理結果。</string>
     <string name="debrid_resolve_failed">無法開啟此連結。</string>
     <string name="external_player_failed">無法開啟外部播放器</string>

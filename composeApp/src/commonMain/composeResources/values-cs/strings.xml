@@ -1318,7 +1318,7 @@
     <string name="streams_size">VELIKOST %1$s</string>
     <string name="streams_torrent_not_supported">Tento typ streamu není podporován</string>
     <string name="debrid_missing_api_key">Připojte účet v Nastavení.</string>
-    <string name="debrid_not_cached">Není uloženo v mezipaměti na Torbox.</string>
+    <string name="debrid_not_cached">This source is not ready yet. Try another one.</string>
     <string name="debrid_stream_stale">Tento odkaz vypršel. Obnovuji výsledky.</string>
     <string name="debrid_resolve_failed">Nelze otevřít tento odkaz.</string>
     <string name="external_player_failed">Nelze otevřít externí přehrávač</string>

@@ -1214,7 +1214,7 @@
     <string name="streams_size">UKURAN %1$s</string>
     <string name="streams_torrent_not_supported">Stream torrent tidak didukung</string>
     <string name="debrid_missing_api_key">Hubungkan akun Debrid di Pengaturan.</string>
-    <string name="debrid_not_cached">Belum cached di Torbox.</string>
+    <string name="debrid_not_cached">This source is not ready yet. Try another one.</string>
     <string name="debrid_stream_stale">Link ini telah kadaluwarsa. Memperbarui sumber.</string>
     <string name="debrid_resolve_failed">Tidak dapat menyediakan sumber dari Debrid.</string>
     <string name="external_player_failed">Tidak dapat membuka player eksternal</string>

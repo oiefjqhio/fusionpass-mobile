@@ -1700,7 +1700,7 @@
     <string name="player_loading_building">正在构建播放器…</string>
     <string name="player_loading_starting">正在启动流…</string>
     <string name="player_loading_buffering">缓冲中…</string>
-    <string name="debrid_resolving_stream">正在解析 Debrid 流</string>
+    <string name="debrid_resolving_stream">Preparing stream</string>
     <string name="youtube_resolving_stream">正在加载 YouTube 视频</string>
     <string name="youtube_resolution_failed">无法加载该 YouTube 视频。</string>
     <string name="streams_loading_subtitles">正在从扩展加载字幕…</string>
@@ -1715,7 +1715,7 @@
     <string name="streams_size">大小 %1$s</string>
     <string name="streams_torrent_not_supported">不支持该播放源类型</string>
     <string name="debrid_missing_api_key">请在设置中添加 Debrid API 密钥。</string>
-    <string name="debrid_not_cached">未在此服务上缓存。</string>
+    <string name="debrid_not_cached">This source is not ready yet. Try another one.</string>
     <string name="debrid_stream_stale">该链接已过期，正在刷新结果。</string>
     <string name="debrid_resolve_failed">无法打开该链接。</string>
     <string name="external_player_failed">无法打开外部播放器</string>

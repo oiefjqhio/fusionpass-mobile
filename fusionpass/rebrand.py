@@ -213,11 +213,17 @@ edit(f'{K}/features/library/LibraryScreen.kt', [
      'private fun LibrarySourceSwitch(\n    selectedMode: LibraryViewMode,\n    showServers: Boolean,\n    onModeSelected: (LibraryViewMode) -> Unit,\n    modifier: Modifier = Modifier,\n) {\n    if (true) return // Fusion Pass: no cloud library (debrid accounts) or media servers\n'),
 ])
 
-# Stream status lines a customer sees during playback name the debrid service; say it plainly.
-edit(f'{CR}/values/strings.xml', [
-    ('>Resolving debrid stream<', '>Preparing stream<'),
-    ('>Not cached on Torbox.<', '>This source is not ready yet. Try another one.<'),
-])
+# Stream status lines a customer sees during playback name the debrid service, in every language;
+# English everywhere is better than naming it.
+PLAIN = {'debrid_resolving_stream': 'Preparing stream', 'debrid_not_cached': 'This source is not ready yet. Try another one.'}
+for path in glob.glob(f'{CR}/values*/strings.xml'):
+    s = open(path, encoding='utf8').read()
+    n = s
+    for key, text in PLAIN.items():
+        n = re.sub(r'(<string name="' + key + r'">)[^<]*(</string>)', lambda m: m.group(1) + text + m.group(2), n)
+    if n != s:
+        open(path, 'w', encoding='utf8').write(n)
+        changed.append(os.path.relpath(path, ROOT))
 
 # In-app updates: compare the -fp<N> revision numerically (code review 2026-09-29, report 22 F2).
 edit(f'{K}/features/updater/VersionUtils.kt', [('    private fun comparePrereleaseIdentifier(left: String, right: String): Int {\n', '    private fun comparePrereleaseIdentifier(left: String, right: String): Int {\n        // Fusion Pass: tags end in -fp<N>. Compare that revision as a number, or "fp10" sorts below\n        // "fp9" and every device stops updating at fp9 (code review 2026-09-29, report 22 F2).\n        val fpRev = Regex("^(.*?)fp(\\\\d+)$")\n        val fpLeft = fpRev.matchEntire(left)\n        val fpRight = fpRev.matchEntire(right)\n        if (fpLeft != null && fpRight != null && fpLeft.groupValues[1] == fpRight.groupValues[1]) {\n            return compareValues(fpLeft.groupValues[2].toLong(), fpRight.groupValues[2].toLong())\n        }\n')])

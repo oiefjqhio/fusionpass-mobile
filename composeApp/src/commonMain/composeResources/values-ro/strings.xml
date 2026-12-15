@@ -1344,7 +1344,7 @@
     <string name="streams_size">DIMENSIUNE %1$s</string>
     <string name="streams_torrent_not_supported">Acest tip de flux nu este acceptat</string>
     <string name="debrid_missing_api_key">Conectează un cont în Setări.</string>
-    <string name="debrid_not_cached">Nu este stocat în cache pe Torbox.</string>
+    <string name="debrid_not_cached">This source is not ready yet. Try another one.</string>
     <string name="debrid_stream_stale">Acest link a expirat. Se reîmprospătează rezultatele.</string>
     <string name="debrid_resolve_failed">Nu s-a putut deschide acest link.</string>
     <string name="external_player_failed">Nu s-a putut deschide playerul extern</string>

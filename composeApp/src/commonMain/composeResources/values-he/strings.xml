@@ -1751,7 +1751,7 @@ Therefore, duplicate the values-he directory as values-iw. Keep both directories
     <string name="player_loading_building">מכין את הנגן…</string>
     <string name="player_loading_starting">מתחיל…</string>
     <string name="player_loading_buffering">טוען…</string>
-    <string name="debrid_resolving_stream">מפענח מקור Debrid</string>
+    <string name="debrid_resolving_stream">Preparing stream</string>
     <string name="youtube_resolving_stream">טוען סרטון YouTube…</string>
     <string name="youtube_resolution_failed">לא ניתן היה לטעון את סרטון ה-YouTube הזה.</string>
     <string name="streams_loading_subtitles">טוען כתוביות מתוספים…</string>
@@ -1766,7 +1766,7 @@ Therefore, duplicate the values-he directory as values-iw. Keep both directories
     <string name="streams_size">גודל %1$s</string>
     <string name="streams_torrent_not_supported">סוג זרם זה אינו נתמך</string>
     <string name="debrid_missing_api_key">יש לחבר חשבון בהגדרות.</string>
-    <string name="debrid_not_cached">לא שמור במטמון ב-Torbox.</string>
+    <string name="debrid_not_cached">This source is not ready yet. Try another one.</string>
     <string name="debrid_stream_stale">תוקף הקישור פג. מרענן תוצאות.</string>
     <string name="debrid_resolve_failed">לא ניתן לפתוח קישור זה.</string>
     <string name="external_player_failed">לא ניתן לפתוח נגן חיצוני</string>

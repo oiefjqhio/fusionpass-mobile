@@ -1731,7 +1731,7 @@
     <string name="player_loading_building">Ініціалізація плеєра…</string>
     <string name="player_loading_starting">Запуск потоку…</string>
     <string name="player_loading_buffering">Буферизація…</string>
-    <string name="debrid_resolving_stream">Отримання Debrid-потоку</string>
+    <string name="debrid_resolving_stream">Preparing stream</string>
     <string name="youtube_resolving_stream">Завантаження відео з YouTube</string>
     <string name="youtube_resolution_failed">Не вдалося завантажити це відео з YouTube.</string>
     <string name="streams_loading_subtitles">Завантаження субтитрів з аддонів…</string>
@@ -1746,7 +1746,7 @@
     <string name="streams_size">РОЗМІР %1$s</string>
     <string name="streams_torrent_not_supported">Цей тип потоку не підтримується</string>
     <string name="debrid_missing_api_key">Підключіть обліковий запис у налаштуваннях.</string>
-    <string name="debrid_not_cached">Не кешовано на TorBox.</string>
+    <string name="debrid_not_cached">This source is not ready yet. Try another one.</string>
     <string name="debrid_stream_stale">Термін дії цього посилання минув. Оновлення результатів.</string>
     <string name="debrid_resolve_failed">Не вдалося відкрити це посилання.</string>
     <string name="external_player_failed">Не вдалося відкрити зовнішній плеєр</string>

@@ -1543,7 +1543,7 @@
     <string name="streams_size">BOYUT %1$s</string>
     <string name="streams_torrent_not_supported">Bu yayın türü desteklenmiyor</string>
     <string name="debrid_missing_api_key">Ayarlar'dan bir hesap bağla.</string>
-    <string name="debrid_not_cached">TorBox'ta önbelleğe alınmamış.</string>
+    <string name="debrid_not_cached">This source is not ready yet. Try another one.</string>
     <string name="debrid_stream_stale">Bu bağlantının süresi dolmuş. Sonuçlar yenileniyor.</string>
     <string name="debrid_resolve_failed">Bu bağlantı açılamadı.</string>
     <string name="external_player_failed">Harici oynatıcı açılamadı</string>
@@ -2494,7 +2494,7 @@ Bu özelliği tamamen kendi sorumluluğunuzda kullanırsınız. P2P istediğiniz
     <string name="player_loading_building">Oynatıcı hazırlanıyor...</string>
     <string name="player_loading_starting">Yayın başlatılıyor...</string>
     <string name="player_loading_buffering">Arabelleğe alınıyor...</string>
-    <string name="debrid_resolving_stream">Debrid yayını çözümleniyor</string>
+    <string name="debrid_resolving_stream">Preparing stream</string>
     <string name="youtube_resolving_stream">YouTube videosu yükleniyor…</string>
     <string name="youtube_resolution_failed">Bu YouTube videosu yüklenemedi.</string>
     <string name="library_sort_released_asc">Yayın Tarihi ↑</string>

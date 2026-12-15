@@ -1712,7 +1712,7 @@
     <string name="player_loading_building">Speler voorbereiden…</string>
     <string name="player_loading_starting">Stream starten…</string>
     <string name="player_loading_buffering">Bufferen…</string>
-    <string name="debrid_resolving_stream">Debrid-stream ophalen</string>
+    <string name="debrid_resolving_stream">Preparing stream</string>
     <string name="youtube_resolving_stream">YouTube-video laden</string>
     <string name="youtube_resolution_failed">Deze YouTube-video kon niet worden geladen.</string>
     <string name="streams_loading_subtitles">Ondertitels van add-ons laden...</string>
@@ -1727,7 +1727,7 @@
     <string name="streams_size">GROOTTE %1$s</string>
     <string name="streams_torrent_not_supported">Dit streamtype wordt niet ondersteund</string>
     <string name="debrid_missing_api_key">Verbind een account in Instellingen.</string>
-    <string name="debrid_not_cached">Niet gecachet op Torbox.</string>
+    <string name="debrid_not_cached">This source is not ready yet. Try another one.</string>
     <string name="debrid_stream_stale">Deze link is verlopen. Resultaten worden vernieuwd.</string>
     <string name="debrid_resolve_failed">Kon deze link niet openen.</string>
     <string name="external_player_failed">Kon externe speler niet openen</string>

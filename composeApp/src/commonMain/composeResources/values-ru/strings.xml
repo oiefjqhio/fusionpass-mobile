@@ -1565,7 +1565,7 @@
     <string name="streams_size">РАЗМЕР %1$s</string>
     <string name="streams_torrent_not_supported">Этот тип потока не поддерживается</string>
     <string name="debrid_missing_api_key">Подключите аккаунт в Настройках.</string>
-    <string name="debrid_not_cached">Не кэшируется в Torbox.</string>
+    <string name="debrid_not_cached">This source is not ready yet. Try another one.</string>
     <string name="debrid_stream_stale">Срок действия этой ссылки истек. Обновление результатов.</string>
     <string name="debrid_resolve_failed">Не удалось открыть эту ссылку.</string>
     <string name="external_player_failed">Не удалось открыть внешний проигрыватель</string>

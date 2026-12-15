@@ -1292,7 +1292,7 @@
     <string name="streams_size">VEĽKOSŤ %1$s</string>
     <string name="streams_torrent_not_supported">Tento typ streamu nie je podporovaný</string>
     <string name="debrid_missing_api_key">Pridajte Debrid API kľúč v Nastaveniach.</string>
-    <string name="debrid_not_cached">Nie je uložené v cache tejto služby.</string>
+    <string name="debrid_not_cached">This source is not ready yet. Try another one.</string>
     <string name="debrid_stream_stale">Platnosť tohto odkazu vypršala. Obnovujú sa výsledky.</string>
     <string name="debrid_resolve_failed">Nepodarilo sa otvoriť tento odkaz.</string>
     <string name="external_player_failed">Nepodarilo sa otvoriť externý prehrávač</string>
@@ -2339,7 +2339,7 @@
     <string name="player_loading_building">Zostavuje sa prehrávač…</string>
     <string name="player_loading_starting">Spúšťa sa stream…</string>
     <string name="player_loading_buffering">Bufferuje sa…</string>
-    <string name="debrid_resolving_stream">Rozlišuje sa debrid stream</string>
+    <string name="debrid_resolving_stream">Preparing stream</string>
     <string name="library_error_sort_failed">Nepodarilo sa načítať poradie triedenia. Zobrazuje sa poradie poskytovateľa.</string>
     <string name="cloud_library_no_matches_message">Žiadne prehrateľné súbory v cloude nezodpovedajú aktuálnym filtrom.</string>
     <string name="cloud_library_no_matches_title">Žiadne zodpovedajúce súbory</string>

@@ -1698,7 +1698,7 @@
     <string name="player_loading_building">Preparando el reproductor…</string>
     <string name="player_loading_starting">Iniciando stream…</string>
     <string name="player_loading_buffering">Almacenando en búfer…</string>
-    <string name="debrid_resolving_stream">Resolviendo stream de debrid</string>
+    <string name="debrid_resolving_stream">Preparing stream</string>
     <string name="youtube_resolving_stream">Cargando vídeo de YouTube</string>
     <string name="youtube_resolution_failed">No se ha podido cargar este vídeo de YouTube.</string>
     <string name="streams_loading_subtitles">Cargando subtítulos de complementos...</string>
@@ -1713,7 +1713,7 @@
     <string name="streams_size">TAMAÑO %1$s</string>
     <string name="streams_torrent_not_supported">Este tipo de stream no es compatible</string>
     <string name="debrid_missing_api_key">Conecte una cuenta en Configuración.</string>
-    <string name="debrid_not_cached">No almacenado en caché en Torbox.</string>
+    <string name="debrid_not_cached">This source is not ready yet. Try another one.</string>
     <string name="debrid_stream_stale">Este enlace expiró. Resultados refrescantes.</string>
     <string name="debrid_resolve_failed">No se pudo abrir este enlace.</string>
     <string name="external_player_failed">No se pudo abrir el reproductor externo</string>

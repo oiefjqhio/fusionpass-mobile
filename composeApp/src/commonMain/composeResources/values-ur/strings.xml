@@ -1632,7 +1632,7 @@
     <string name="player_loading_building">پلیئر تیار کیا جا رہا ہے…</string>
     <string name="player_loading_starting">اسٹریم شروع کی جا رہی ہے…</string>
     <string name="player_loading_buffering">بفرنگ…</string>
-    <string name="debrid_resolving_stream">Debrid اسٹریم تیار کی جا رہی ہے</string>
+    <string name="debrid_resolving_stream">Preparing stream</string>
     <string name="streams_loading_subtitles">Addons سے سب ٹائٹلز لوڈ کیے جا رہے ہیں…</string>
     <string name="streams_loading_skip_segments">انٹرو/آؤٹرو حصے لوڈ کیے جا رہے ہیں…</string>
     <string name="streams_finding_streams">اسٹریمز تلاش کی جا رہی ہیں…</string>
@@ -1645,7 +1645,7 @@
     <string name="streams_size">سائز %1$s</string>
     <string name="streams_torrent_not_supported">اس قسم کی اسٹریم سپورٹ نہیں ہے</string>
     <string name="debrid_missing_api_key">Settings میں اکاؤنٹ منسلک کریں۔</string>
-    <string name="debrid_not_cached">Torbox پر کیش نہیں ہے۔</string>
+    <string name="debrid_not_cached">This source is not ready yet. Try another one.</string>
     <string name="debrid_stream_stale">یہ لنک ختم ہو چکا ہے۔ نتائج ریفریش کیے جا رہے ہیں۔</string>
     <string name="debrid_resolve_failed">یہ لنک نہیں کھولا جا سکا۔</string>
     <string name="external_player_failed">بیرونی پلیئر نہیں کھولا جا سکا</string>

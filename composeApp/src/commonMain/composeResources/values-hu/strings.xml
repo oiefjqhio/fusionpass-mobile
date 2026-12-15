@@ -1770,7 +1770,7 @@
     <string name="player_loading_building">Lejátszó előkészítése...</string>
     <string name="player_loading_starting">Stream indítása...</string>
     <string name="player_loading_buffering">Pufferelés...</string>
-    <string name="debrid_resolving_stream">Debrid-stream feloldása</string>
+    <string name="debrid_resolving_stream">Preparing stream</string>
     <string name="youtube_resolving_stream">YouTube-videó betöltése</string>
     <string name="youtube_resolution_failed">Nem sikerült betölteni ezt a YouTube-videót.</string>
     <string name="streams_loading_subtitles">Feliratok betöltése a kiegészítőkből...</string>
@@ -1785,7 +1785,7 @@
     <string name="streams_size">MÉRET: %1$s</string>
     <string name="streams_torrent_not_supported">Ez a streamtípus nem támogatott</string>
     <string name="debrid_missing_api_key">Csatlakoztass egy fiókot a Beállításokban.</string>
-    <string name="debrid_not_cached">Nincs gyorsítótárazva a Torboxon.</string>
+    <string name="debrid_not_cached">This source is not ready yet. Try another one.</string>
     <string name="debrid_stream_stale">Ez a link lejárt. Találatok frissítése.</string>
     <string name="debrid_resolve_failed">Nem sikerült megnyitni ezt a linket.</string>
     <string name="external_player_failed">Nem sikerült megnyitni a külső lejátszót</string>

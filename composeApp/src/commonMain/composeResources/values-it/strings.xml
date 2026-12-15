@@ -1467,7 +1467,7 @@
   <string name="streams_open_internal_player">Apri nel lettore interno</string>
   <string name="streams_torrent_not_supported">Questo tipo di flusso non è supportato</string>
   <string name="debrid_missing_api_key">Connetti un account nelle Impostazioni.</string>
-  <string name="debrid_not_cached">Non presente nella cache di Torbox.</string>
+  <string name="debrid_not_cached">This source is not ready yet. Try another one.</string>
   <string name="debrid_stream_stale">Questo link è scaduto. Aggiornamento dei risultati in corso.</string>
   <string name="debrid_resolve_failed">Impossibile aprire questo link.</string>
   <string name="external_player_failed">Impossibile aprire il lettore esterno</string>
@@ -2212,7 +2212,7 @@
     <string name="player_loading_building">Configurazione player…</string>
     <string name="player_loading_starting">Avvio flusso…</string>
     <string name="player_loading_buffering">Caricamento…</string>
-    <string name="debrid_resolving_stream">Risoluzione del flusso debrid</string>
+    <string name="debrid_resolving_stream">Preparing stream</string>
     <string name="youtube_resolving_stream">Caricamento del video YouTube</string>
     <string name="youtube_resolution_failed">Impossibile caricare questo video di YouTube.</string>
     <string name="tracking_remove_confirmation_title">Rimuovere da %1$s?</string>

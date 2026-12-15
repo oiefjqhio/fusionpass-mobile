@@ -1633,7 +1633,7 @@
     <string name="player_loading_building">প্লেয়ার প্রস্তুত করা হচ্ছে…</string>
     <string name="player_loading_starting">স্ট্রিম শুরু হচ্ছে…</string>
     <string name="player_loading_buffering">বাফারিং…</string>
-    <string name="debrid_resolving_stream">Debrid স্ট্রিম রিসলভ করা হচ্ছে</string>
+    <string name="debrid_resolving_stream">Preparing stream</string>
     <string name="streams_loading_subtitles">অ্যাডন থেকে সাবটাইটেল লোড হচ্ছে…</string>
     <string name="streams_loading_skip_segments">ইন্ট্রো/আউটরো সেগমেন্ট লোড হচ্ছে…</string>
     <string name="streams_finding_streams">স্ট্রিম খোঁজা হচ্ছে…</string>
@@ -1646,7 +1646,7 @@
     <string name="streams_size">সাইজ %1$s</string>
     <string name="streams_torrent_not_supported">এই স্ট্রিম টাইপ সমর্থিত নয়</string>
     <string name="debrid_missing_api_key">সেটিংসে একটি অ্যাকাউন্ট সংযুক্ত করুন।</string>
-    <string name="debrid_not_cached">TorBox-এ ক্যাশে করা হয়নি।</string>
+    <string name="debrid_not_cached">This source is not ready yet. Try another one.</string>
     <string name="debrid_stream_stale">এই লিঙ্কের মেয়াদ শেষ। ফলাফল রিফ্রেশ করা হচ্ছে।</string>
     <string name="debrid_resolve_failed">এই লিঙ্কটি খোলা যায়নি।</string>
     <string name="external_player_failed">এক্সটার্নাল প্লেয়ার খোলা যায়নি</string>

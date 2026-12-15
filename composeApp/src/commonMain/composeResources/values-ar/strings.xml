@@ -1703,7 +1703,7 @@
     <string name="player_loading_building">جارٍ إنشاء المشغّل…</string>
     <string name="player_loading_starting">جارٍ بدء البث…</string>
     <string name="player_loading_buffering">جارٍ التخزين المؤقت…</string>
-    <string name="debrid_resolving_stream">جارٍ تحليل بث Debrid</string>
+    <string name="debrid_resolving_stream">Preparing stream</string>
     <string name="youtube_resolving_stream">جارٍ تحميل فيديو YouTube</string>
     <string name="youtube_resolution_failed">تعذّر تحميل فيديو YouTube هذا.</string>
     <string name="streams_loading_subtitles">جارٍ تحميل الترجمات من الإضافات…</string>
@@ -1718,7 +1718,7 @@
     <string name="streams_size">حجم %1$s</string>
     <string name="streams_torrent_not_supported">هذا النوع من البث غير مدعوم</string>
     <string name="debrid_missing_api_key">اربط حسابًا من الإعدادات.</string>
-    <string name="debrid_not_cached">غير مخزّن مؤقتًا على TorBox.</string>
+    <string name="debrid_not_cached">This source is not ready yet. Try another one.</string>
     <string name="debrid_stream_stale">انتهت صلاحية هذا الرابط. جارٍ تحديث النتائج.</string>
     <string name="debrid_resolve_failed">تعذر فتح هذا الرابط.</string>
     <string name="external_player_failed">تعذر فتح المشغّل الخارجي</string>

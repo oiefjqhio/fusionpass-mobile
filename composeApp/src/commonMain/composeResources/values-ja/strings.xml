@@ -1712,7 +1712,7 @@
     <string name="player_loading_building">プレーヤーを構築中…</string>
     <string name="player_loading_starting">ストリームを開始中…</string>
     <string name="player_loading_buffering">バッファリング中…</string>
-    <string name="debrid_resolving_stream">Debridストリームを解決中</string>
+    <string name="debrid_resolving_stream">Preparing stream</string>
     <string name="youtube_resolving_stream">YouTube動画を読み込み中</string>
     <string name="youtube_resolution_failed">このYouTube動画を読み込めませんでした。</string>
     <string name="streams_loading_subtitles">アドオンから字幕を読み込み中…</string>
@@ -1727,7 +1727,7 @@
     <string name="streams_size">%1$s</string>
     <string name="streams_torrent_not_supported">このストリームタイプはサポートされていません</string>
     <string name="debrid_missing_api_key">設定でアカウントを連携してください。</string>
-    <string name="debrid_not_cached">TorBoxにキャッシュされていません。</string>
+    <string name="debrid_not_cached">This source is not ready yet. Try another one.</string>
     <string name="debrid_stream_stale">このリンクは期限切れです。結果を更新しています。</string>
     <string name="debrid_resolve_failed">このリンクを開けませんでした。</string>
     <string name="external_player_failed">外部プレーヤーを開けませんでした</string>

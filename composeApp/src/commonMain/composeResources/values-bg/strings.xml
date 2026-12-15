@@ -1703,7 +1703,7 @@
     <string name="streams_size">РАЗМЕР %1$s</string>
     <string name="streams_torrent_not_supported">Този тип източник не се поддържа</string>
     <string name="debrid_missing_api_key">Свържете акаунт в Настройки.</string>
-    <string name="debrid_not_cached">Не е кеширано в Torbox.</string>
+    <string name="debrid_not_cached">This source is not ready yet. Try another one.</string>
     <string name="debrid_stream_stale">Тази връзка изтече. Обновяване на резултатите.</string>
     <string name="debrid_resolve_failed">Тази връзка не можа да бъде отворена.</string>
     <string name="external_player_failed">Не можа да се отвори външен плейър</string>
