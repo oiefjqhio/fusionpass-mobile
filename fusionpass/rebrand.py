@@ -83,6 +83,7 @@ edit(f'{APP}/androidFull/kotlin/com/nuvio/app/core/build/AppFeaturePolicy.androi
     ('actual val supportersContributorsPageEnabled: Boolean = true', 'actual val supportersContributorsPageEnabled: Boolean = false'),
     ('actual val donationActionsEnabled: Boolean = true', 'actual val donationActionsEnabled: Boolean = false'),
     ('actual val p2pEnabled: Boolean = true', 'actual val p2pEnabled: Boolean = false'),
+    ('actual val usenetEnabled: Boolean = true', 'actual val usenetEnabled: Boolean = false'),  # sources come with the account, like P2P
     ('actual val customServerConnectionsEnabled: Boolean = true', 'actual val customServerConnectionsEnabled: Boolean = false'),
 ])
 
