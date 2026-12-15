@@ -3,6 +3,7 @@ package com.nuvio.app.features.servers
 import com.nuvio.app.features.streams.AddonStreamGroup
 import com.nuvio.app.features.streams.StreamBehaviorHints
 import com.nuvio.app.features.streams.StreamItem
+import com.nuvio.app.features.streams.StreamProxyHeaders
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -37,8 +38,8 @@ internal object ServerStreams {
     fun canServe(type: String, videoId: String): Boolean {
         ServerItemRef.parse(videoId)?.let { ref -> return ServerRepository.connection(ref.connectionId)?.enabled == true }
         val connections = ServerRepository.enabledConnections().ifEmpty { return false }
-        val request = ServerMatcher.request(type, videoId, season = null, episode = null) ?: return false
-        return connections.any { ServerMatcher.supports(it, request.kind) }
+        val request = ServerMatcher.shared.request(type, videoId, season = null, episode = null) ?: return false
+        return connections.any { ServerMatcher.shared.supports(it, request.kind) }
     }
 
     fun isServerSourceId(addonId: String?): Boolean = addonId?.startsWith(GROUP_PREFIX) == true
@@ -55,12 +56,12 @@ internal object ServerStreams {
             return listOf(source(connection, preferred = true) { candidates(ref) })
         }
         val connections = ServerRepository.enabledConnections().ifEmpty { return emptyList() }
-        val request = ServerMatcher.request(type, videoId, season, episode) ?: return emptyList()
+        val request = ServerMatcher.shared.request(type, videoId, season, episode) ?: return emptyList()
         return connections
-            .filter { ServerMatcher.supports(it, request.kind) }
+            .filter { ServerMatcher.shared.supports(it, request.kind) }
             .map { connection ->
                 source(connection, preferred = connection.useCatalogMetadata) {
-                    ServerMatcher.match(connection, request, forceRefresh).flatMap { candidates(it) }
+                    ServerMatcher.shared.match(connection, request, forceRefresh).flatMap { candidates(it) }
                 }
             }
     }
@@ -95,6 +96,18 @@ internal object ServerStreams {
                     serverTarget = candidate.target,
                 )
             }
+    }
+
+    suspend fun prepareDownload(stream: StreamItem): StreamItem {
+        val target = stream.serverTarget ?: return stream
+        val download = ServerRepository.call(target.item.connectionId) { provider, session -> provider.download(session, target) }
+        return stream.copy(
+            url = download.url,
+            externalSubtitles = download.subtitles + stream.externalSubtitles,
+            behaviorHints = stream.behaviorHints.copy(
+                proxyHeaders = download.headers.takeIf { it.isNotEmpty() }?.let { StreamProxyHeaders(request = it) },
+            ),
+        )
     }
 
     private fun groupId(connectionId: String) = "$GROUP_PREFIX$connectionId"

@@ -87,31 +87,29 @@ edit(f'{APP}/androidFull/kotlin/com/nuvio/app/core/build/AppFeaturePolicy.androi
 ])
 
 # 5. The account comes fully configured: no addon manager, no debrid/metadata integrations.
-edit(f'{K}/features/settings/SettingsRootPage.kt', [
-    ('''                    SettingsNavigationRow(
-                        title = stringResource(Res.string.compose_settings_page_content_discovery),
-                        description = stringResource(Res.string.compose_settings_root_content_discovery_description),
-                        icon = Icons.Rounded.Extension,
-                        isTablet = isTablet,
-                        onClick = onContentDiscoveryClick,
-                    )
-                    SettingsGroupDivider(isTablet = isTablet)
-''', '''                    // Fusion Pass: addons come with the account (content discovery row removed)
-'''),
-    ('''                    SettingsNavigationRow(
-                        title = stringResource(Res.string.compose_settings_page_integrations),
-                        description = stringResource(Res.string.compose_settings_root_integrations_description),
-                        icon = Icons.Rounded.Link,
-                        isTablet = isTablet,
-                        onClick = onIntegrationsClick,
-                    )
-                    SettingsGroupDivider(isTablet = isTablet)
-''', '''                    // Fusion Pass: no debrid/metadata integrations (integrations row removed)
-'''),
-])
+def drop_page_row(path, page, label):
+    """Remove the SettingsPageRow for `page` (and the divider after it)."""
+    s = open(path, encoding='utf8').read()
+    marker = f'// Fusion Pass: {label} row removed'
+    pat = re.compile(r'\n([ ]*)SettingsPageRow\(\n\1    page = SettingsPage\.' + page + r',\n(?:\1    .*\n)*?\1\)\n(?:\1SettingsGroupDivider\(isTablet = isTablet\)\n)?')
+    n, c = pat.subn(lambda m: '\n' + m.group(1) + marker + '\n', s)
+    if not c and marker not in s:
+        sys.exit(f'rebrand: settings row {page} not found in {path} (upstream changed; update rebrand.py)')
+    if n != s:
+        open(path, 'w', encoding='utf8').write(n)
+        changed.append(os.path.relpath(path, ROOT))
+
+
+SR = f'{K}/features/settings/SettingsRootPage.kt'
+drop_page_row(SR, 'ContentDiscovery', 'content discovery')
+# The Services group holds only Integrations and Tracking, so the whole group goes.
+NO_SERVICES = 'SettingsCategory.entries.filter { it != SettingsCategory.Services }'
+edit(SR, [('    SettingsCategory.entries.filter { category == null || it == category }.forEach { group ->',
+           f'    {NO_SERVICES}.filter {{ category == null || it == category }}.forEach {{ group ->')])
+edit(f'{K}/features/settings/SettingsScreen.kt', [('SettingsCategory.entries.forEach { category ->', f'{NO_SERVICES}.forEach {{ category ->')])
 
 # 6. Our own links.
-edit(f'{K}/features/settings/SettingsRootPage.kt', [('"https://nuvio.tv/privacy-policy"', '"https://fusionpass.shop/privacy"')])
+edit(f'{K}/features/settings/AboutSettingsPage.kt', [('"https://nuvio.tv/privacy-policy"', '"https://fusionpass.shop/privacy"')])
 edit(f'{K}/features/auth/AuthScreen.kt', [('"https://nuvio.tv/terms"', '"https://fusionpass.shop/terms"')])
 edit(f'{K}/core/auth/DeviceLinkAuthRepository.kt', [('"https://nuvio.tv/link"', '"https://sync.fusionpass.shop/link"')])
 
@@ -122,18 +120,6 @@ edit(f'{K}/core/auth/DeviceSessionRegistration.kt', [('CLIENT_NAME = "Nuvio Mobi
 
 # 8. No tracking services (Trakt/Simkl need our own API apps; owner chose to hide them). Library and
 #    watch progress stay on our sync server. Settings search must not reopen any hidden page.
-edit(f'{K}/features/settings/SettingsRootPage.kt', [
-    ("""                    SettingsGroupDivider(isTablet = isTablet)
-                    SettingsNavigationRow(
-                        title = stringResource(Res.string.compose_settings_page_tracking),
-                        description = stringResource(Res.string.compose_settings_root_tracking_description),
-                        icon = Icons.Default.Sync,
-                        isTablet = isTablet,
-                        onClick = onTrackingClick,
-                    )
-""", """                    // Fusion Pass: tracking services row removed
-"""),
-])
 edit(f'{K}/features/settings/SettingsSearch.kt', [
     ("""    return entries
 }
@@ -195,7 +181,7 @@ internal val PlayerScreenRuntime.fpIsAnime: Boolean
 if not os.path.exists(f'{PL}/FusionPassAnimeAudio.kt') or open(f'{PL}/FusionPassAnimeAudio.kt', encoding='utf8').read() != FP_ANIME:
     open(f'{PL}/FusionPassAnimeAudio.kt', 'w', encoding='utf8').write(FP_ANIME)
     changed.append('features/player/FusionPassAnimeAudio.kt')
-edit(f'{K}/features/settings/PlaybackSettingsPage.kt', [
+edit(f'{K}/features/settings/PlaybackAudioSettings.kt', [
     ('                        AudioLanguageOption.DEFAULT -> stringResource(Res.string.settings_playback_option_default)\n',
      '                        AudioLanguageOption.FP_AUTO -> AudioLanguageOption.FP_AUTO_LABEL // Fusion Pass\n                        AudioLanguageOption.DEFAULT -> stringResource(Res.string.settings_playback_option_default)\n'),
     ('            options = listOf(\n                LanguageSelectionOption(AudioLanguageOption.DEFAULT, stringResource(Res.string.settings_playback_option_default)),\n                LanguageSelectionOption(AudioLanguageOption.DEVICE,',
@@ -226,11 +212,31 @@ edit(f'{K}/features/library/LibraryScreen.kt', [
      'private fun LibrarySourceSwitch(\n    selectedMode: LibraryViewMode,\n    showServers: Boolean,\n    onModeSelected: (LibraryViewMode) -> Unit,\n    modifier: Modifier = Modifier,\n) {\n    if (true) return // Fusion Pass: no cloud library (debrid accounts) or media servers\n'),
 ])
 
+# Stream status lines a customer sees during playback name the debrid service; say it plainly.
+edit(f'{CR}/values/strings.xml', [
+    ('>Resolving debrid stream<', '>Preparing stream<'),
+    ('>Not cached on Torbox.<', '>This source is not ready yet. Try another one.<'),
+])
+
 # In-app updates: compare the -fp<N> revision numerically (code review 2026-09-29, report 22 F2).
 edit(f'{K}/features/updater/VersionUtils.kt', [('    private fun comparePrereleaseIdentifier(left: String, right: String): Int {\n', '    private fun comparePrereleaseIdentifier(left: String, right: String): Int {\n        // Fusion Pass: tags end in -fp<N>. Compare that revision as a number, or "fp10" sorts below\n        // "fp9" and every device stops updating at fp9 (code review 2026-09-29, report 22 F2).\n        val fpRev = Regex("^(.*?)fp(\\\\d+)$")\n        val fpLeft = fpRev.matchEntire(left)\n        val fpRight = fpRev.matchEntire(right)\n        if (fpLeft != null && fpRight != null && fpLeft.groupValues[1] == fpRight.groupValues[1]) {\n            return compareValues(fpLeft.groupValues[2].toLong(), fpRight.groupValues[2].toLong())\n        }\n')])
 
 # Addon-install deep links do nothing: the pass manages the addons (code review 2026-09-29, report 22 F4).
-edit(f'{K}/MainAppContent.kt', [('                    is AppDeepLink.AddonInstall -> {\n                        activateTab(AppScreenTab.Settings)\n                        navController.navigate(AddonsSettingsRoute(addonsSettingsTitle)) {\n                            launchSingleTop = true\n                        }\n                        NuvioToastController.show(getString(Res.string.addons_modal_checking_title))\n                        AddonRepository.initialize()\n                        when (val result = AddonRepository.addAddon(deepLink.manifestUrl)) {\n                            is AddAddonResult.Success -> {\n                                NuvioToastController.show(\n                                    getString(Res.string.addons_modal_success_message, result.manifest.name),\n                                )\n                            }\n\n                            is AddAddonResult.Error -> {\n                                NuvioToastController.show(result.message)\n                            }\n                        }\n                        AppDeepLinkRepository.markConsumed(deepLink)\n                    }', '                    is AppDeepLink.AddonInstall -> {\n                        // Fusion Pass: addons are managed by the pass; a stremio:// or nuvio://<host> link\n                        // must not install one or open the hidden addon settings (review 22 F4).\n                        AppDeepLinkRepository.markConsumed(deepLink)\n                    }')])
+def stub_addon_install(path):
+    s = open(path, encoding='utf8').read()
+    marker = '// Fusion Pass: addons are managed by the pass'
+    if marker in s:
+        return
+    pat = re.compile(r'(\n([ ]*)is AppDeepLink\.AddonInstall -> \{\n)(?:\2    .*\n|\n)*?(\2    AppDeepLinkRepository\.markConsumed\(deepLink\)\n\2\})')
+    n, c = pat.subn(lambda m: m.group(1) + m.group(2) + '    ' + marker + '; a stremio:// or nuvio://<host> link\n'
+                    + m.group(2) + '    // must not install one or open the hidden addon settings (review 22 F4).\n' + m.group(3), s, count=1)
+    if not c:
+        sys.exit(f'rebrand: AddonInstall deep link handler not found in {path} (upstream changed; update rebrand.py)')
+    open(path, 'w', encoding='utf8').write(n)
+    changed.append(os.path.relpath(path, ROOT))
+
+
+stub_addon_install(f'{K}/MainAppContent.kt')
 
 # Watch Party (upstream 2026-10): our sync server has no watch-party functions, so the built-in server
 # does not offer it (the settings row and the player button follow this flag).
