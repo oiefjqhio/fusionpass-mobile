@@ -172,7 +172,7 @@ internal fun AppGate(
     val scope = rememberCoroutineScope()
     var introPending by rememberSaveable {
         mutableStateOf(
-            ownsAppRuntime && wordmark == launchIcon.wordmarkResource &&
+            false && ownsAppRuntime && wordmark == launchIcon.wordmarkResource && // Fusion Pass: no Nuvio intro
                 scope.coroutineContext[MotionDurationScale]?.scaleFactor != 0f,
         )
     }

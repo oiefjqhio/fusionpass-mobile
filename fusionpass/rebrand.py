@@ -252,6 +252,13 @@ edit(f'{K}/core/network/ServerConfiguration.kt', [
      '        tvLogin = true,\n        watchParty = false, // Fusion Pass: no watch-party functions on our sync server\n    ),\n    isCustom = false,'),
 ])
 
+# Upstream 2026-12 added an animated launch intro (files/splash*.json, drawable/launch_symbol) that draws
+# the Nuvio symbol. Skip the intro so a cold start shows the rebranded wordmark, and give the still
+# fallback our mark in case anything else reaches LaunchAnimation.
+put(f'{OUT}/ic_splash_logo.png', f'{CR}/drawable/launch_symbol')
+edit(f'{K}/AppGate.kt', [('            ownsAppRuntime && wordmark == launchIcon.wordmarkResource &&\n',
+                          '            false && ownsAppRuntime && wordmark == launchIcon.wordmarkResource && // Fusion Pass: no Nuvio intro\n')])
+
 print('rebrand: ok,', len(changed), 'changes')
 for c in changed[:40]:
     print('  ', c)
