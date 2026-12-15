@@ -69,8 +69,6 @@
     <string name="addons_modal_failure_title">Installasjon mislyktes</string>
     <string name="addons_modal_success_message">%1$s ble validert og lagt til.</string>
     <string name="addons_modal_success_title">Tillegg installert</string>
-    <string name="addons_move_down">Flytt tillegg ned</string>
-    <string name="addons_move_up">Flytt tillegg opp</string>
     <string name="addons_overview_active">Aktiv</string>
     <string name="addons_overview_addons">Tillegg</string>
     <string name="addons_overview_catalogs">Kataloger</string>
@@ -551,7 +549,6 @@
     <string name="compose_player_episode_code_full">S%1$d E%2$d</string>
     <string name="compose_player_episode_title_format">S%1$d E%2$d • %3$s</string>
     <string name="compose_player_episodes">Episoder</string>
-    <string name="compose_player_fetch_subtitles">Trykk for å hente undertekster</string>
     <string name="compose_player_fewer_actions">Færre kontroller</string>
     <string name="compose_player_font_size">Skriftstørrelse</string>
     <string name="compose_player_font_size_value">%1$dsp</string>
@@ -601,7 +598,6 @@
     <string name="compose_player_text_opacity">Tekstopasitet</string>
     <string name="compose_player_track_number">Spor %1$d</string>
     <string name="compose_player_unlock_controls">Lås opp avspillerkontroller</string>
-    <string name="compose_player_via">Via %1$s</string>
     <string name="compose_player_volume">Volum</string>
     <string name="compose_player_volume_level">Volum %1$s</string>
     <string name="compose_player_youre_watching">Du ser på</string>
@@ -724,9 +720,9 @@
     <string name="date_month_short_oct">Okt</string>
     <string name="date_month_short_sep">Sep</string>
     <string name="debrid_missing_api_key">Koble til en konto i Innstillinger.</string>
-    <string name="debrid_not_cached">Ikke bufret på Torbox.</string>
+    <string name="debrid_not_cached">This source is not ready yet. Try another one.</string>
     <string name="debrid_resolve_failed">Kunne ikke åpne denne lenken.</string>
-    <string name="debrid_resolving_stream">Løser debrid-strøm</string>
+    <string name="debrid_resolving_stream">Preparing stream</string>
     <string name="debrid_stream_stale">Denne lenken er utgått. Oppdaterer resultater.</string>
     <string name="detail_btn_play">Spill av</string>
     <string name="detail_comments_badge_rating">%1$d/10</string>
@@ -988,6 +984,11 @@
     <string name="library_source_cloud">Sky</string>
     <string name="library_source_saved">Lagret</string>
     <string name="library_title">Bibliotek</string>
+    <string name="library_status_watching">Ser på</string>
+    <string name="library_status_plan_to_watch">Planlagt å se</string>
+    <string name="library_status_on_hold">På vent</string>
+    <string name="library_status_completed">Fullført</string>
+    <string name="library_status_dropped">Droppet</string>
     <string name="library_trakt_empty_message">Koble til Trakt og lagre titler til watchlist eller personlige lister.</string>
     <string name="library_trakt_empty_title">Trakt-biblioteket ditt er tomt</string>
     <string name="library_trakt_load_failed">Kunne ikke laste Trakt-bibliotek</string>
@@ -1761,7 +1762,7 @@ Du bruker denne funksjonen helt på eget ansvar. P2P kan deaktiveres når som he
     <string name="settings_playback_enable_libass">Bruk libass for ASS/SSA-undertekster</string>
     <string name="settings_playback_enable_libass_description">Eksperimentelt: avansert ASS/SSA-rendering (stiler, plassering, animasjoner)</string>
     <string name="settings_playback_engine">Avspillingsmotor</string>
-    <string name="settings_playback_engine_auto_description">Bruk ExoPlayer først og fall tilbake til libmpv hvis avspilling mislykkes.</string>
+    <string name="settings_playback_engine_auto_description">ExoPlayer for filmer og serier · MPV for anime</string>
     <string name="settings_playback_engine_exoplayer_description">Bruk ExoPlayer og Android Media3-dekodere.</string>
     <string name="settings_playback_engine_libmpv_description">Bruk libmpv for Android-avspilling.</string>
     <string name="settings_playback_external_player">Ekstern avspiller</string>
@@ -1852,11 +1853,6 @@ Du bruker denne funksjonen helt på eget ansvar. P2P kan deaktiveres når som he
     <string name="settings_playback_regex_preset_quality_720p_smaller">720p / Mindre</string>
     <string name="settings_playback_regex_preset_web_sources">WEB-kilder</string>
     <string name="settings_playback_render_type">Libass render-modus</string>
-    <string name="settings_playback_render_type_cues">Standard cues</string>
-    <string name="settings_playback_render_type_effects_canvas">Effects Canvas</string>
-    <string name="settings_playback_render_type_effects_opengl">Effects OpenGL</string>
-    <string name="settings_playback_render_type_overlay_canvas">Overlay Canvas</string>
-    <string name="settings_playback_render_type_overlay_opengl">Overlay OpenGL (anbefalt)</string>
     <string name="settings_playback_reuse_binge_group">Gjenbruk binge-gruppe</string>
     <string name="settings_playback_reuse_binge_group_description">Husk og gjenbruk siste binge-gruppe på tvers av økter (Fortsett å se, Detaljer, osv.).</string>
     <string name="settings_playback_reuse_last_link">Gjenbruk siste lenke</string>
@@ -2325,4 +2321,6 @@ Du bruker denne funksjonen helt på eget ansvar. P2P kan deaktiveres når som he
     <string name="movie_status_rumored">Ryktet</string>
     <string name="movie_status_in_production">I produksjon</string>
     <string name="movie_status_post_production">Postproduksjon</string>
+    <string name="player_android_libmpv_output_gpu_next_desc">Moderne libmpv-renderer med høyere kvalitet på behandlingen.</string>
+    <string name="player_android_libmpv_output_gpu_desc">Kompatibilitetsrenderer for enheter som har problemer med GPU next.</string>
 </resources>
