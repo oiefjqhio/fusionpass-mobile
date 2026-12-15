@@ -29,6 +29,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.app.core.auth.AuthRepository
 import com.nuvio.app.core.auth.AuthState
 import com.nuvio.app.core.auth.DeviceSessionRegistration
+import com.nuvio.app.features.auth.SyncSignedOutBanner
 import com.nuvio.app.core.network.NetworkCondition
 import com.nuvio.app.core.network.NetworkStatusRepository
 import com.nuvio.app.core.sync.SyncManager
@@ -125,6 +126,8 @@ internal fun AppGate(
 
     val authState by AuthRepository.state.collectAsStateWithLifecycle()
     val profileState by ProfileRepository.state.collectAsStateWithLifecycle()
+    val syncSessionLost by AuthRepository.syncSessionLost.collectAsStateWithLifecycle()
+    var syncSignedOutDismissed by remember { mutableStateOf(false) }
     val profileAvatars by AvatarRepository.avatars.collectAsStateWithLifecycle()
     val networkStatusUiState by remember {
         NetworkStatusRepository.uiState
@@ -533,6 +536,20 @@ internal fun AppGate(
                 }
             }
         }
+
+        SyncSignedOutBanner(
+            visible = gateScreen == AppGateScreen.Main.name &&
+                authState is AuthState.Unauthenticated &&
+                syncSessionLost &&
+                profileState.profiles.isNotEmpty() &&
+                !syncSignedOutDismissed,
+            onSignIn = {
+                ProfileRepository.clearInMemory()
+                gateScreen = AppGateScreen.Auth.name
+            },
+            onDismiss = { syncSignedOutDismissed = true },
+            modifier = Modifier.align(Alignment.TopCenter),
+        )
 
         androidx.compose.animation.AnimatedVisibility(
             visibleState = launchScreenState,

@@ -41,6 +41,15 @@ object AuthRepository {
     private var initialized = false
     private var sessionStatusJob: Job? = null
     private var validatedRemoteUserId: String? = null
+
+    private val _syncSessionLost = MutableStateFlow(false)
+
+    /**
+     * The stored session went away without the user signing out, e.g. the server rejected the refresh token.
+     * The app keeps running on its cached profiles in that state, so the UI needs this to tell the user that
+     * nothing is syncing until they sign in again.
+     */
+    val syncSessionLost: StateFlow<Boolean> = _syncSessionLost.asStateFlow()
     private val refreshMutex = Mutex()
 
     fun initialize() {
@@ -69,6 +78,7 @@ object AuthRepository {
                         if (!validateRemoteSession(userId)) return@collect
                         AuthStorage.saveFlag(KEY_HAD_ACCOUNT_SESSION, true)
                         AuthStorage.saveFlag(KEY_SIGNED_OUT_NOTICE, false)
+                        _syncSessionLost.value = false
                         _state.value = AuthState.Authenticated(
                             userId = userId,
                             email = user?.email,
@@ -79,6 +89,9 @@ object AuthRepository {
                         if (AuthStorage.loadFlag(KEY_HAD_ACCOUNT_SESSION)) {
                             resetAfterLostSession()
                         } else {
+                            // Installs that lost their session before had_account_session existed land here
+                            // with their cached profiles still loaded.
+                            _syncSessionLost.value = !status.isSignOut
                             _state.value = AuthState.Unauthenticated
                         }
                     }

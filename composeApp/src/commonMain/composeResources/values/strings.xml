@@ -1836,6 +1836,9 @@
     <string name="app_brand_name">Fusion Pass</string>
     <string name="auth_account_deletion_failed">Account deletion failed</string>
     <string name="auth_sign_in_failed">Sign-in failed</string>
+    <string name="sync_signed_out_title">Signed out of sync</string>
+    <string name="sync_signed_out_body">Your watch history is only being saved on this device. Sign in again to sync it.</string>
+    <string name="sync_signed_out_action">Sign in</string>
     <string name="auth_sign_out_failed">Sign-out failed</string>
     <string name="auth_notice_signed_out">You have been signed out of Fusion Pass. Please sign in again.</string>
     <string name="auth_sign_up_failed">Sign-up failed</string>

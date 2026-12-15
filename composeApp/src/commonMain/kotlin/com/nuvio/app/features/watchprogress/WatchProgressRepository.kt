@@ -246,6 +246,7 @@ internal class RemoteProgressWriteDeduplicator(
 }
 
 object WatchProgressRepository {
+    private const val PENDING_PUSH_BATCH_SIZE = 50
     private val syncScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val accountScopeLock = SynchronizedObject()
     private var accountScopeJob: Job = SupervisorJob()
@@ -591,6 +592,7 @@ object WatchProgressRepository {
                         operationGeneration = operationGeneration,
                     )
                 }
+                pushPendingProgress(profileId = profileId, operationGeneration = operationGeneration)
                 true
             } catch (error: CancellationException) {
                 throw error
@@ -1482,8 +1484,43 @@ object WatchProgressRepository {
         return storedEntries.resolveIdentityForUpsert(entry)
     }
 
+    private fun canSyncToAccount(): Boolean {
+        val authState = AuthRepository.state.value
+        return authState is AuthState.Authenticated && !authState.isAnonymous
+    }
+
+    /**
+     * Uploads entries whose earlier push was skipped or failed. Runs after a pull, so the merge has already
+     * dropped the keys the server holds a newer copy of.
+     */
+    private suspend fun pushPendingProgress(profileId: Int, operationGeneration: Long) {
+        if (!canSyncToAccount() || !isActiveOperation(profileId, operationGeneration)) return
+        val pending = synchronized(entriesLock) {
+            dirtyProgressKeys.mapNotNull { key -> entriesByProgressKey[key] }
+        }.filterNot { ServerItemRef.isServerId(it.parentMetaId) }
+        if (pending.isEmpty()) return
+        try {
+            pending.chunked(PENDING_PUSH_BATCH_SIZE).forEach { batch ->
+                syncAdapter.push(profileId = profileId, entries = batch)
+                recordSuccessfulPush(
+                    profileId = profileId,
+                    operationGeneration = operationGeneration,
+                    entries = batch,
+                )
+            }
+            log.i { "Uploaded ${pending.size} pending watch progress entries for profile $profileId" }
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Throwable) {
+            log.e(error) { "Failed to upload ${pending.size} pending watch progress entries" }
+        }
+    }
+
     private fun pushScrobbleToServer(entry: WatchProgressEntry, profileId: Int) {
         if (ServerItemRef.isServerId(entry.parentMetaId)) return
+        // Without an account session the call would go out with only the anon key and be rejected. The entry
+        // stays dirty and pushPendingProgress uploads it after the next sign-in.
+        if (!canSyncToAccount()) return
         val operationGeneration = profileGeneration.takeIf { profileId == currentProfileId }
         accountScopeSnapshot().launch {
             runCatching {
@@ -1501,6 +1538,7 @@ object WatchProgressRepository {
 
     private fun pushDeleteToServer(entries: Collection<WatchProgressEntry>) {
         if (activeSource.providerId != null) return
+        if (!canSyncToAccount()) return
         val entries = entries.filterNot { ServerItemRef.isServerId(it.parentMetaId) }
         val profileId = currentProfileId
         accountScopeSnapshot().launch {
