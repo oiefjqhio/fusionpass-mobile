@@ -1484,9 +1484,11 @@ object WatchProgressRepository {
         return storedEntries.resolveIdentityForUpsert(entry)
     }
 
-    private fun canSyncToAccount(): Boolean {
+    /** Only the account adapter needs a session; other adapters (tests, providers) push without one. */
+    private fun accountSessionMissing(): Boolean {
+        if (syncAdapter !== SupabaseProgressSyncAdapter) return false
         val authState = AuthRepository.state.value
-        return authState is AuthState.Authenticated && !authState.isAnonymous
+        return authState !is AuthState.Authenticated || authState.isAnonymous
     }
 
     /**
@@ -1494,7 +1496,7 @@ object WatchProgressRepository {
      * dropped the keys the server holds a newer copy of.
      */
     private suspend fun pushPendingProgress(profileId: Int, operationGeneration: Long) {
-        if (!canSyncToAccount() || !isActiveOperation(profileId, operationGeneration)) return
+        if (accountSessionMissing() || !isActiveOperation(profileId, operationGeneration)) return
         val pending = synchronized(entriesLock) {
             dirtyProgressKeys.mapNotNull { key -> entriesByProgressKey[key] }
         }.filterNot { ServerItemRef.isServerId(it.parentMetaId) }
@@ -1520,7 +1522,7 @@ object WatchProgressRepository {
         if (ServerItemRef.isServerId(entry.parentMetaId)) return
         // Without an account session the call would go out with only the anon key and be rejected. The entry
         // stays dirty and pushPendingProgress uploads it after the next sign-in.
-        if (!canSyncToAccount()) return
+        if (accountSessionMissing()) return
         val operationGeneration = profileGeneration.takeIf { profileId == currentProfileId }
         accountScopeSnapshot().launch {
             runCatching {
@@ -1538,7 +1540,7 @@ object WatchProgressRepository {
 
     private fun pushDeleteToServer(entries: Collection<WatchProgressEntry>) {
         if (activeSource.providerId != null) return
-        if (!canSyncToAccount()) return
+        if (accountSessionMissing()) return
         val entries = entries.filterNot { ServerItemRef.isServerId(it.parentMetaId) }
         val profileId = currentProfileId
         accountScopeSnapshot().launch {
