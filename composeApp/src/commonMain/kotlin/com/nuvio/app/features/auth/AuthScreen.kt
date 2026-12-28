@@ -193,7 +193,8 @@ fun AuthScreen(
     val serverConnectionState by ServerConnectionController.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     val focusManager = LocalFocusManager.current
-    var isSignUp by rememberSaveable { mutableStateOf(false) }
+    val siteUriHandler = LocalUriHandler.current
+    val isSignUp = false // Fusion Pass: accounts only come with a pass
     var email by rememberSaveable { mutableStateOf("") }
     var password by rememberSaveable { mutableStateOf("") }
     var passwordVisible by rememberSaveable { mutableStateOf(false) }
@@ -209,16 +210,13 @@ fun AuthScreen(
         isLoading = true
         focusManager.clearFocus(force = true)
         scope.launch {
-            if (isSignUp) AuthRepository.signUpWithEmail(email, password)
-            else AuthRepository.signInWithEmail(email, password)
+            AuthRepository.signInWithEmail(email, password)
             isLoading = false
         }
     }
 
     fun toggleAuthMode() {
-        DeviceLinkAuthRepository.cancel()
-        isSignUp = !isSignUp
-        AuthRepository.clearError()
+        siteUriHandler.openUri("https://fusionpass.shop")
     }
 
     fun startDeviceLink() {

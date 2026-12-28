@@ -364,7 +364,7 @@
     <string name="compose_auth_sign_in_subtitle">আপনার লাইব্রেরি এবং অগ্রগতি অ্যাক্সেস করতে সাইন ইন করুন</string>
     <string name="compose_auth_sign_in">সাইন ইন</string>
     <string name="compose_auth_sign_up_subtitle">ডিভাইস জুড়ে আপনার ডেটা সিঙ্ক করতে সাইন আপ করুন</string>
-    <string name="compose_auth_sign_up">সাইন আপ করুন</string>
+    <string name="compose_auth_sign_up">Get Fusion Pass</string>
     <string name="compose_auth_store_locally">আপনার ডেটা শুধুমাত্র এই ডিভাইসেই সেভ থাকবে</string>
     <string name="compose_auth_tagline">যে কোনো জায়গায় আপনার লাইব্রেরি দেখুন</string>
     <string name="compose_auth_terms_prefix">সাইন আপ করার মাধ্যমে আমি সম্মতি দিচ্ছি</string>

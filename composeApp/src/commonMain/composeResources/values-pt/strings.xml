@@ -368,7 +368,7 @@
     <string name="compose_auth_sign_in_subtitle">Inicia sessão para aceder à tua biblioteca e progresso</string>
     <string name="compose_auth_sign_in">Iniciar sessão</string>
     <string name="compose_auth_sign_up_subtitle">Regista-te para sincronizar os teus dados entre dispositivos</string>
-    <string name="compose_auth_sign_up">Registar</string>
+    <string name="compose_auth_sign_up">Get Fusion Pass</string>
     <string name="compose_auth_store_locally">Os teus dados serão armazenados apenas localmente</string>
     <string name="compose_auth_tagline">Vê a tua biblioteca em qualquer lugar</string>
     <string name="compose_auth_terms_prefix">Ao registares-te, concordas com os</string>

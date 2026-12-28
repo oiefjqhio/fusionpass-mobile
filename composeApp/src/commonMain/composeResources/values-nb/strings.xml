@@ -516,7 +516,7 @@
     <string name="compose_auth_password">Passord</string>
     <string name="compose_auth_sign_in">Logg inn</string>
     <string name="compose_auth_sign_in_subtitle">Logg inn for å få tilgang til biblioteket og fremdriften din</string>
-    <string name="compose_auth_sign_up">Registrer deg</string>
+    <string name="compose_auth_sign_up">Get Fusion Pass</string>
     <string name="compose_auth_sign_up_subtitle">Registrer deg for å synkronisere data på tvers av enheter</string>
     <string name="compose_auth_store_locally">Dataene dine vil kun lagres lokalt</string>
     <string name="compose_auth_tagline">Strøm alt, overalt</string>

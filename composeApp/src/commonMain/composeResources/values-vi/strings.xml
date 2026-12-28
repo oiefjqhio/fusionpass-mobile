@@ -366,7 +366,7 @@
     <string name="compose_auth_sign_in_subtitle">Đăng nhập để truy cập thư viện và tiến trình xem của bạn</string>
     <string name="compose_auth_sign_in">Đăng nhập</string>
     <string name="compose_auth_sign_up_subtitle">Đăng ký để đồng bộ dữ liệu trên các thiết bị của bạn</string>
-    <string name="compose_auth_sign_up">Đăng ký</string>
+    <string name="compose_auth_sign_up">Get Fusion Pass</string>
     <string name="compose_auth_store_locally">Dữ liệu của bạn chỉ được lưu trên thiết bị này</string>
     <string name="compose_auth_tagline">Truy cập thư viện của bạn ở mọi nơi</string>
     <string name="compose_auth_terms_prefix">Bằng việc đăng ký, tôi đồng ý với</string>

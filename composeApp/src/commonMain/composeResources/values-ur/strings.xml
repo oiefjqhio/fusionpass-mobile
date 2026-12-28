@@ -363,7 +363,7 @@
     <string name="compose_auth_sign_in_subtitle">اپنی لائبریری اور پیش رفت تک رسائی کے لیے سائن اِن کریں</string>
     <string name="compose_auth_sign_in">سائن اِن</string>
     <string name="compose_auth_sign_up_subtitle">اپنا ڈیٹا مختلف ڈیوائسز پر Sync کرنے کے لیے سائن اپ کریں</string>
-    <string name="compose_auth_sign_up">سائن اپ</string>
+    <string name="compose_auth_sign_up">Get Fusion Pass</string>
     <string name="compose_auth_store_locally">آپ کا ڈیٹا صرف اسی ڈیوائس پر محفوظ ہوگا</string>
     <string name="compose_auth_tagline">اپنی لائبریری کہیں بھی دیکھیں</string>
     <string name="compose_auth_terms_prefix">سائن اپ کرکے، میں ان شرائط سے اتفاق کرتا ہوں:</string>

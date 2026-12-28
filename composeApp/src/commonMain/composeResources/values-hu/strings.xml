@@ -366,7 +366,7 @@
     <string name="compose_auth_sign_in_subtitle">Jelentkezz be, és érd el a könyvtáradat és a megtekintési előrehaladásodat</string>
     <string name="compose_auth_sign_in">Bejelentkezés</string>
     <string name="compose_auth_sign_up_subtitle">Regisztrálj, és szinkronizáld az adataidat az eszközeid között</string>
-    <string name="compose_auth_sign_up">Regisztráció</string>
+    <string name="compose_auth_sign_up">Get Fusion Pass</string>
     <string name="compose_auth_store_locally">Az adataid csak helyileg lesznek tárolva</string>
     <string name="compose_auth_tagline">Nézd a könyvtáradat bárhol</string>
     <string name="compose_auth_terms_prefix">A regisztrációval elfogadom a</string>
