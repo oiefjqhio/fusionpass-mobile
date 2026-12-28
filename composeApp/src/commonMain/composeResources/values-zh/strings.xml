@@ -363,7 +363,7 @@
     <string name="compose_auth_sign_in_subtitle">登录以访问你的媒体库和观看进度</string>
     <string name="compose_auth_sign_in">登录</string>
     <string name="compose_auth_sign_up_subtitle">注册以在设备间同步数据</string>
-    <string name="compose_auth_sign_up">注册</string>
+    <string name="compose_auth_sign_up">Get Fusion Pass</string>
     <string name="compose_auth_store_locally">你的数据只会保存在本地</string>
     <string name="compose_auth_tagline">随时随地观看你的媒体库</string>
     <string name="compose_auth_terms_prefix">注册即表示我同意</string>

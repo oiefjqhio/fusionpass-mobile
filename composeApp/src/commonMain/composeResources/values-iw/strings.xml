@@ -371,7 +371,7 @@ Therefore, duplicate the values-he directory as values-iw. Keep both directories
     <string name="compose_auth_sign_in_subtitle">יש להתחבר כדי לגשת לספרייה ולהתקדמות שלך</string>
     <string name="compose_auth_sign_in">התחברות</string>
     <string name="compose_auth_sign_up_subtitle">יש להירשם כדי לסנכרן את הנתונים בין מכשירים</string>
-    <string name="compose_auth_sign_up">הרשמה</string>
+    <string name="compose_auth_sign_up">Get Fusion Pass</string>
     <string name="compose_auth_store_locally">הנתונים שלך יישמרו באופן מקומי בלבד</string>
     <string name="compose_auth_tagline">צפייה בספרייה שלך, בכל מקום</string>
     <string name="compose_auth_terms_prefix">בהרשמה מאשרים את</string>

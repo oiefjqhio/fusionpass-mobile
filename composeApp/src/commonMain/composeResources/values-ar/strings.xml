@@ -364,7 +364,7 @@
     <string name="compose_auth_sign_in_subtitle">سجّل الدخول للوصول إلى مكتبتك وتقدم المشاهدة</string>
     <string name="compose_auth_sign_in">تسجيل الدخول</string>
     <string name="compose_auth_sign_up_subtitle">أنشئ حسابًا لمزامنة بياناتك بين الأجهزة</string>
-    <string name="compose_auth_sign_up">إنشاء حساب</string>
+    <string name="compose_auth_sign_up">Get Fusion Pass</string>
     <string name="compose_auth_store_locally">سيتم حفظ بياناتك محليًا فقط</string>
     <string name="compose_auth_tagline">شاهد مكتبتك أينما كنت</string>
     <string name="compose_auth_terms_prefix">بإنشاء حساب، أوافق على</string>

@@ -366,7 +366,7 @@
     <string name="compose_auth_sign_in_subtitle">登入以存取你的媒體庫與進度</string>
     <string name="compose_auth_sign_in">登入</string>
     <string name="compose_auth_sign_up_subtitle">註冊以跨裝置同步你的資料</string>
-    <string name="compose_auth_sign_up">註冊</string>
+    <string name="compose_auth_sign_up">Get Fusion Pass</string>
     <string name="compose_auth_store_locally">你的資料僅會儲存在本機</string>
     <string name="compose_auth_tagline">隨處觀看你的媒體庫</string>
     <string name="compose_auth_terms_prefix">註冊即表示我同意</string>

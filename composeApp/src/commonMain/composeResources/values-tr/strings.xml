@@ -343,7 +343,7 @@
     <string name="compose_auth_sign_in_subtitle">Kitaplığına ve izleme ilerlemene ulaşmak için giriş yap</string>
     <string name="compose_auth_sign_in">Giriş yap</string>
     <string name="compose_auth_sign_up_subtitle">Verilerini cihazlar arasında eşitlemek için kayıt ol</string>
-    <string name="compose_auth_sign_up">Kayıt ol</string>
+    <string name="compose_auth_sign_up">Get Fusion Pass</string>
     <string name="compose_auth_store_locally">Verilerin sadece bu cihazda saklanacak</string>
     <string name="compose_auth_tagline">Her şeyi, her yerde izle</string>
     <string name="compose_auth_terms_prefix">Kayıt olarak şunları kabul ediyorum:</string>

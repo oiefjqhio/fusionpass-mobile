@@ -322,7 +322,7 @@
     <string name="compose_auth_sign_in_subtitle">Přihlaste se pro přístup ke své knihovně a postupu</string>
     <string name="compose_auth_sign_in">Přihlásit se</string>
     <string name="compose_auth_sign_up_subtitle">Zaregistrujte se pro synchronizaci dat napříč zařízeními</string>
-    <string name="compose_auth_sign_up">Zaregistrovat se</string>
+    <string name="compose_auth_sign_up">Get Fusion Pass</string>
     <string name="compose_auth_store_locally">Vaše data budou uložena pouze lokálně</string>
     <string name="compose_auth_tagline">Sledujte svou knihovnu kdekoliv</string>
     <string name="compose_auth_terms_prefix">Registrací souhlasím s</string>

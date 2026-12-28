@@ -363,7 +363,7 @@
     <string name="compose_auth_sign_in_subtitle">Увійдіть, щоб отримати доступ до своєї медіатеки та прогресу</string>
     <string name="compose_auth_sign_in">Увійти</string>
     <string name="compose_auth_sign_up_subtitle">Зареєструйтеся, щоб синхронізувати дані між пристроями</string>
-    <string name="compose_auth_sign_up">Зареєструватися</string>
+    <string name="compose_auth_sign_up">Get Fusion Pass</string>
     <string name="compose_auth_store_locally">Ваші дані зберігатимуться лише локально</string>
     <string name="compose_auth_tagline">Дивіться свою медіатеку будь-де</string>
     <string name="compose_auth_terms_prefix">Реєструючись, я погоджуюся з</string>

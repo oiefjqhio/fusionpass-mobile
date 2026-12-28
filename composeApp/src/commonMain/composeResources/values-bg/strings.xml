@@ -358,7 +358,7 @@
     <string name="compose_auth_sign_in_subtitle">Влезте, за да получите достъп до библиотеката и напредъка си</string>
     <string name="compose_auth_sign_in">Влез</string>
     <string name="compose_auth_sign_up_subtitle">Регистрирайте се, за да синхронизирате данните си между устройствата</string>
-    <string name="compose_auth_sign_up">Регистрирай се</string>
+    <string name="compose_auth_sign_up">Get Fusion Pass</string>
     <string name="compose_auth_store_locally">Данните ви ще се съхраняват само локално</string>
     <string name="compose_auth_tagline"> Гледай всичко, навсякъде</string>
     <string name="compose_auth_terms_prefix">С регистрацията си се съгласявам с</string>

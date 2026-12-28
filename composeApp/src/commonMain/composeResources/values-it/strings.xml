@@ -137,7 +137,7 @@
   <string name="compose_auth_sign_in_subtitle">Accedi per accedere alla tua libreria e ai tuoi progressi</string>
   <string name="compose_auth_sign_in">Accedi</string>
   <string name="compose_auth_sign_up_subtitle">Registrati per sincronizzare i tuoi dati su più dispositivi</string>
-  <string name="compose_auth_sign_up">Registrati</string>
+  <string name="compose_auth_sign_up">Get Fusion Pass</string>
   <string name="compose_auth_store_locally">I tuoi dati verranno salvati solo localmente</string>
   <string name="compose_auth_tagline">Tutto in streaming, ovunque</string>
   <string name="compose_auth_welcome_back">Bentornato</string>

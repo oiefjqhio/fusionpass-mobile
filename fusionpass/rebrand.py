@@ -114,6 +114,17 @@ edit(f'{K}/features/settings/AboutSettingsPage.kt', [('"https://nuvio.tv/privacy
 edit(f'{K}/features/auth/AuthScreen.kt', [('"https://nuvio.tv/terms"', '"https://fusionpass.shop/terms"')])
 edit(f'{K}/core/auth/DeviceLinkAuthRepository.kt', [('"https://nuvio.tv/link"', '"https://sync.fusionpass.shop/link"')])
 
+# Accounts are made on fusionpass.shop with a pass and the server refuses sign-ups, so the sign-in
+# screen never offers one; the "no account?" link opens the site instead.
+edit(f'{K}/features/auth/AuthScreen.kt', [
+    ('    val focusManager = LocalFocusManager.current\n    var isSignUp by rememberSaveable { mutableStateOf(false) }\n',
+     '    val focusManager = LocalFocusManager.current\n    val siteUriHandler = LocalUriHandler.current\n    val isSignUp = false // Fusion Pass: accounts only come with a pass\n'),
+    ('            if (isSignUp) AuthRepository.signUpWithEmail(email, password)\n            else AuthRepository.signInWithEmail(email, password)\n',
+     '            AuthRepository.signInWithEmail(email, password)\n'),
+    ('        DeviceLinkAuthRepository.cancel()\n        isSignUp = !isSignUp\n        AuthRepository.clearError()\n',
+     '        siteUriHandler.openUri("https://fusionpass.shop")\n'),
+])
+
 # 7. Names a user can see outside the string resources.
 edit(f'{K}/features/settings/TrackingProviderCards.kt', [('    NUVIO("Nuvio"),', '    NUVIO("Fusion Pass"),')])
 edit(f'{K}/features/library/LibraryRepository.kt', [('DEFAULT_LOCAL_LIBRARY_TAB_TITLE = "Nuvio Library"', 'DEFAULT_LOCAL_LIBRARY_TAB_TITLE = "Library"')])
@@ -215,7 +226,8 @@ edit(f'{K}/features/library/LibraryScreen.kt', [
 
 # Stream status lines a customer sees during playback name the debrid service, in every language;
 # English everywhere is better than naming it.
-PLAIN = {'debrid_resolving_stream': 'Preparing stream', 'debrid_not_cached': 'This source is not ready yet. Try another one.'}
+PLAIN = {'debrid_resolving_stream': 'Preparing stream', 'debrid_not_cached': 'This source is not ready yet. Try another one.',
+         'compose_auth_sign_up': 'Get Fusion Pass'}
 for path in glob.glob(f'{CR}/values*/strings.xml'):
     s = open(path, encoding='utf8').read()
     n = s

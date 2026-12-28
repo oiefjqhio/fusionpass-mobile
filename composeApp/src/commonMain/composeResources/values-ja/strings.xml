@@ -363,7 +363,7 @@
     <string name="compose_auth_sign_in_subtitle">サインインしてライブラリと視聴進捗にアクセス</string>
     <string name="compose_auth_sign_in">サインイン</string>
     <string name="compose_auth_sign_up_subtitle">サインアップしてデバイス間でデータを同期</string>
-    <string name="compose_auth_sign_up">サインアップ</string>
+    <string name="compose_auth_sign_up">Get Fusion Pass</string>
     <string name="compose_auth_store_locally">データはこのデバイスにのみ保存されます</string>
     <string name="compose_auth_tagline">いつでも、どこでも、すべてをストリーム</string>
     <string name="compose_auth_terms_prefix">サインアップにより、</string>
